@@ -20,10 +20,6 @@
   "sideEffects": false,
   "main": "build/index.js",
   "types": "build/index.d.ts",
-  "files": [
-    "build",
-    "fonts"
-  ],
   "scripts": {
     "build": "vite build && bun build:types",
     "build:types": "tsup src/index.ts --outDir build --format esm --dts-only --tsconfig tsconfig.build.json",
