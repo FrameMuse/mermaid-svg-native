@@ -3,8 +3,23 @@
   "name": "mermaid-svg-native",
   "version": "0.1.0",
   "description": "Pure Mathematical Mermaid Rendering To SVG Without Headless Browser",
+  "keywords": [
+    "mermaid svg rendering",
+    "mermaid to svg",
+    "mermaid diagram rendering",
+    "no browser",
+    "no headless browser",
+    "no puppeteer",
+    "no playwright",
+    "no chromium",
+    "server-side mermaid",
+    "low memory rendering",
+    "static site mermaid",
+    "mermaid to svg natively"
+  ],
   "sideEffects": false,
   "main": "build/index.js",
+  "types": "build/index.d.ts",
   "files": [
     "build",
     "fonts"
@@ -15,7 +30,7 @@
     "prepublish": "bun test"
   },
   "dependencies": {
-    "svg-bbox-polyfill": "^0.1.0"
+    "svg-bbox-polyfill": "^0.1.1"
   },
   "optionalDependencies": {
     "canvas": "3.x.x",

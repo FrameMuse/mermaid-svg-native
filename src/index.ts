@@ -3,11 +3,11 @@ import { injectDOMPointPolyfill, injectSvgBBoxPolyfill, SvgBBox } from "svg-bbox
 
 import { injectDOMCanvasPolyfill } from "@/canvas"
 import { injectDOMPolyfill } from "@/dom"
-import { loadOpentypeFonts } from "@/font-load"
+import { loadOpenTypeFonts } from "@/font-load"
 
 export { injectDOMCanvasPolyfill } from "@/canvas"
 export { injectDOMPolyfill } from "@/dom"
-export { loadOpentypeFonts } from "@/font-load"
+export { loadOpenTypeFonts } from "@/font-load"
 
 
 /**
@@ -18,7 +18,7 @@ export { loadOpentypeFonts } from "@/font-load"
 export async function injectMermaidSVGPolyfills(context: typeof globalThis, fontsPathsToLoad: Record<string, string>) {
   // Register fonts for SVG BBox Polyfill.
   // SvgBBox.fonts = await loadFonts(fontsPathsToLoad)
-  Object.assign(SvgBBox.fonts, await loadOpentypeFonts(fontsPathsToLoad))
+  Object.assign(SvgBBox.fonts, await loadOpenTypeFonts(fontsPathsToLoad))
 
   injectDOMPolyfill(context)
   injectDOMCanvasPolyfill(context)

@@ -1,17 +1,10 @@
-import { describe, expect, it } from "bun:test"
+import { beforeEach, describe, expect, it } from "bun:test"
 import path from "path"
 
 import { disableConsoleLog, svgSnapshot } from "./test.utils"
 
 import { injectMermaidSVGPolyfills, RECOMMENDED_MERMAID_CONFIG } from "../src"
 
-
-await injectMermaidSVGPolyfills(globalThis, {
-  default: path.join(__dirname, "../fonts", "Open_Sans", "OpenSans-VariableFont_wdth,wght.ttf"),
-  "trebuchet ms": path.join(__dirname, "../fonts", "trebuchetms.ttf"),
-  // "sans-serif": path.join(__dirname, "../fonts", "Open_Sans", "OpenSans-VariableFont_wdth,wght.ttf"),
-  // "open sans": path.join(__dirname, "../fonts", "Open_Sans", "OpenSans-VariableFont_wdth,wght.ttf"),
-})
 
 function mulberry32(seed = 0x12345678) {
   let t = seed >>> 0
@@ -23,16 +16,63 @@ function mulberry32(seed = 0x12345678) {
   }
 }
 
-const deterministicRandom = mulberry32(0xDEADBEEF)
-Math.random = deterministicRandom
+
+
+
+await injectMermaidSVGPolyfills(globalThis, {
+  default: path.join(__dirname, "../fonts", "open-sans.ttf"),
+  "trebuchet ms": path.join(__dirname, "../fonts", "trebuchet-ms.ttf"),
+  // "sans-serif": path.join(__dirname, "../fonts", "open-sans.ttf"),
+  // "open sans": path.join(__dirname, "../fonts", "open-sans.ttf"),
+})
+
 
 
 const { default: mermaid } = await import("mermaid")
 
 mermaid.initialize(RECOMMENDED_MERMAID_CONFIG(globalThis))
 
+const OriginalDate = Date
 
 describe("Mermaid SVG Rendering", () => {
+  beforeEach(() => {
+    const deterministicRandom = mulberry32(0xDEADBEEF)
+    Math.random = deterministicRandom
+
+
+    let now = 1600000000000
+    let nowDate = 1766359000000
+
+    globalThis.Date = function (...args) {
+      if (this instanceof Date) {
+        // Called with `new Date(...)`
+
+        if (args.length === 0) {
+          try {
+            return new OriginalDate(nowDate)
+          } finally {
+            nowDate += 2000
+          }
+        }
+        return new OriginalDate(...args)
+      }
+      // Called as Date() (no `new`)
+      return OriginalDate()
+    }
+
+    globalThis.Date.prototype = OriginalDate.prototype
+    Date.now = () => {
+      now += 2000
+      return now
+    }
+
+    let perfNow = 0
+    performance.now = () => {
+      perfNow += 1
+      return perfNow
+    }
+  })
+
   const architectureBeta = `
 architecture-beta
     group api(cloud)[API]

@@ -1,5 +1,21 @@
 # Fonts
 
+## Quick Setup
+
+```js
+import { injectMermaidSVGPolyfills } from "mermaid-svg-native"
+
+import OpenSansTTF from "mermaid-svg-native/fonts/open-sans.ttf"
+import TrebuchetMsTTF from "mermaid-svg-native/fonts/trebuchet-ms.ttf"
+
+await injectMermaidSVGPolyfills(globalThis, {
+  default: OpenSansTTF, // Set Open Sans as the default font.
+  "trebuchet ms": TrebuchetMsTTF, // Provide Trebuchet MS font as well.
+})
+```
+
+## Custom Fonts
+
 You can define fonts using `default` like this:
 
 ```js

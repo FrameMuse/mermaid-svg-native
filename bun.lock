@@ -4,7 +4,7 @@
     "": {
       "name": "svg-bbox",
       "dependencies": {
-        "svg-bbox-polyfill": "^0.1.0",
+        "svg-bbox-polyfill": "^0.1.1",
       },
       "devDependencies": {
         "@types/bun": "^1.2.21",
@@ -689,7 +689,7 @@
 
     "supports-color": ["supports-color@7.2.0", "", { "dependencies": { "has-flag": "^4.0.0" } }, "sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw=="],
 
-    "svg-bbox-polyfill": ["svg-bbox-polyfill@0.1.0", "", { "dependencies": { "svg-path-bbox": "^2.1.0" } }, "sha512-0GCgDspBXvXdFxdwHNtO6alxL2RZL+MKT8Y7Q+t63FmkvUnBSl1lKX9AfQRKKreZZDSzB3wTjbTPFJsF+OfQwQ=="],
+    "svg-bbox-polyfill": ["svg-bbox-polyfill@0.1.1", "", { "dependencies": { "svg-path-bbox": "^2.1.0" } }, "sha512-TLoYQj7dGKEepq1zXqDBaIWFY8eLELkJ75ayizuYfYKfdTXiMk0i6Rms+ZnquwV75YXFUOXj42YZUaa7DBrbxg=="],
 
     "svg-path-bbox": ["svg-path-bbox@2.1.0", "", { "dependencies": { "svgpath": "^2.6.0" }, "bin": { "svg-path-bbox": "src/cli.js" } }, "sha512-PEoSQFbBvL7FOCE4cN8Knej6L7bXdNkjPcUYsfMMpq0HpnqiO0sE2mcXTd7LX160aOyh5HbaeN/SoY8thMk5Kg=="],
 
